@@ -1,0 +1,24 @@
+---
+layout: layouts/base.njk
+title: Blog
+description: Gentle, practical reads on mood, anxiety, trauma and everyday healing from Barbara Salazar, a therapist in Austin, TX.
+permalink: /blog/
+---
+<div class="bhero"><div class="in">
+ <h1>The Blog</h1>
+ <p>Gentle, practical reads on mood, anxiety, trauma and everyday healing.</p>
+</div></div>
+<div class="sec bsec"><div class="in">
+{% if collections.blog.length %}
+ <ul class="posts">
+ {% for p in collections.blog %}
+  <li><a class="card" href="{{ p.url }}">
+   {% if p.data.image %}<img src="{{ p.data.image }}" alt="{{ p.data.imageAlt or '' }}" loading="lazy">{% else %}<div class="noimg"><svg viewBox="20 150 660 455" aria-hidden="true"><g><use href="#mep-back"/><use href="#mep-a" fill="#c7b5f4"/><use href="#mep-c" fill="#5c7cfa" opacity=".75"/><use href="#mep-line"/></g><g transform="translate(700 0) scale(-1 1)"><use href="#mep-back"/><use href="#mep-a" fill="#b9cf68" opacity=".75"/><use href="#mep-c" fill="#a9c2ff"/><use href="#mep-line"/></g><path fill="#23086b" d="M350 405c-16 0-18 15-18 34c0 34 10 70 18 96c8-26 18-62 18-96c0-19-2-34-18-34z"/></svg></div>{% endif %}
+   <div class="cb"><time datetime="{{ p.date | isoDate }}">{{ p.date | niceDate }}</time><h2>{{ p.data.title }}</h2>{% if p.data.description %}<p>{{ p.data.description }}</p>{% endif %}<span class="more">Read the post</span></div>
+  </a></li>
+ {% endfor %}
+ </ul>
+{% else %}
+ <div class="empty"><h2>New Posts Are On The Way.</h2><p>Check back soon, or book a free consultation if there&rsquo;s something on your mind now.</p></div>
+{% endif %}
+</div></div>

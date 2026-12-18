@@ -1,0 +1,37 @@
+# Blog editor settings. Barbara signs in at yoursite.com/admin
+backend:
+  name: git-gateway
+  branch: main
+
+# Lets you try the editor on your own computer with "npm run cms" (ignored on the live site)
+local_backend: true
+
+site_url: https://metamorphiceffectpsychotherapy.com
+logo_url: /img/logo.png
+
+# Where uploaded pictures are saved, and how they're linked on the site
+media_folder: "src/img/blog"
+public_folder: "/img/blog"
+
+collections:
+  - name: "blog"
+    label: "Blog Posts"
+    label_singular: "Blog Post"
+    description: "Write, edit and publish posts for the Blog page."
+    folder: "src/blog/posts"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    summary: "{{title}} ({{date}})"
+    sortable_fields: ["date", "title"]
+    view_filters:
+      - label: Drafts
+        field: draft
+        pattern: true
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Publish Date", name: "date", widget: "datetime", format: "YYYY-MM-DD", date_format: "MMMM D, YYYY", time_format: false, default: "{{now}}" }
+      - { label: "Short Summary", name: "description", widget: "text", hint: "One or two sentences. Shown on the Blog page and in Google results." }
+      - { label: "Cover Image", name: "image", widget: "image", required: false, hint: "A wide photo works best." }
+      - { label: "Cover Image Description", name: "imageAlt", widget: "string", required: false, hint: "Describe the picture in a few words, for people using screen readers." }
+      - { label: "Save As Draft (hidden from the site)", name: "draft", widget: "boolean", default: false, required: false }
+      - { label: "Post", name: "body", widget: "markdown" }

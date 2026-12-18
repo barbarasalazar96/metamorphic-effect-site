@@ -1,0 +1,31 @@
+{%- set pageTitle = title ~ " | Metamorphic Effect Psychotherapy" if title else "Metamorphic Effect Psychotherapy" -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ pageTitle }}</title>
+<meta name="description" content="{{ description or 'Gentle, practical reads on mood, anxiety, trauma and everyday healing from Barbara Salazar, a therapist in Austin, TX.' }}">
+<meta property="og:title" content="{{ pageTitle }}">
+<meta property="og:description" content="{{ description or 'Gentle, practical reads on mood, anxiety, trauma and everyday healing from Barbara Salazar, a therapist in Austin, TX.' }}">
+<link rel="icon" href="/img/favicon.png">
+<link rel="stylesheet" href="/css/site.css">
+<link rel="alternate" type="application/atom+xml" href="/blog/feed.xml" title="Metamorphic Effect Psychotherapy blog">
+</head>
+<body>
+<header class="top"><div>
+ <a href="/"><img src="/img/logo.png" alt="Metamorphic Effect Psychotherapy" width="720" height="147"></a>
+ <nav aria-label="Main"><a href="/#help">How I Help</a><a href="/#about">About</a><a href="/#approach">Approach</a><a href="/#consultation">Consultation</a><a href="/#details">Details</a><a href="/blog/" aria-current="page">Blog</a><a href="/#contact">Contact</a></nav>
+ <a class="go" href="https://barbara-salazar5502.clientsecure.me/" target="_blank" rel="noopener">Book Now</a>
+ <details class="menu"><summary aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#23086b" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg></summary><nav aria-label="Menu"><a href="/#help">How I Help</a><a href="/#about">About</a><a href="/#approach">Approach</a><a href="/#consultation">Consultation</a><a href="/#details">Details</a><a href="/blog/" aria-current="page">Blog</a><a href="/#contact">Contact</a></nav></details>
+</div></header>
+<main id="top">
+<div id="mep">
+{% include "defs.html" %}
+{{ content | safe }}
+{% include "footer.html" %}
+</div>
+</main>
+<script>document.addEventListener('click',function(e){var m=document.querySelector('.menu');if(m&&m.open&&(e.target.closest('.menu a')||!e.target.closest('.menu')))m.open=false})</script>
+</body>
+</html>

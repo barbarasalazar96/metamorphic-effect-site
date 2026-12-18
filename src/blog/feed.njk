@@ -1,0 +1,15 @@
+---
+permalink: /blog/feed.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+ <title>Metamorphic Effect Psychotherapy Blog</title>
+ <link href="{{ site.url }}/blog/feed.xml" rel="self"/>
+ <link href="{{ site.url }}/blog/"/>
+ <id>{{ site.url }}/blog/</id>
+ <updated>{% if collections.blog.length %}{{ collections.blog[0].date | isoDate }}T00:00:00Z{% else %}2026-01-01T00:00:00Z{% endif %}</updated>
+ {% for p in collections.blog %}
+ <entry><title>{{ p.data.title }}</title><link href="{{ site.url }}{{ p.url }}"/><id>{{ site.url }}{{ p.url }}</id><updated>{{ p.date | isoDate }}T00:00:00Z</updated><summary>{{ p.data.description }}</summary></entry>
+ {% endfor %}
+</feed>

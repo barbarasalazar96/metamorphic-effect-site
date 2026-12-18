@@ -1,0 +1,18 @@
+---
+layout: layouts/base.njk
+---
+<div class="ptop"><div class="in">
+ <a class="back" href="/blog/">&larr; All posts</a>
+ <h1>{{ title }}</h1>
+ <p class="meta-line"><time datetime="{{ page.date | isoDate }}">{{ page.date | niceDate }}</time></p>
+ {% if description %}<p class="sum">{{ description }}</p>{% endif %}
+</div></div>
+<article class="article">
+ {% if image %}<img class="cover" src="{{ image }}" alt="{{ imageAlt or '' }}">{% endif %}
+ <div class="prose">
+{{ content | safe }}
+ </div>
+ <p class="note-info">This post is for general information and isn&rsquo;t a substitute for therapy or medical advice. If you&rsquo;re in crisis, call or text <a href="tel:988">988</a>, or call <a href="tel:911">911</a> if you&rsquo;re in immediate danger.</p>
+</article>
+<div class="pcta"><h2>Want To Talk It Through?</h2><p>Book a free 20&#8209;minute consultation. There&rsquo;s nothing to prepare.</p><a class="btn" href="https://barbara-salazar5502.clientsecure.me/" target="_blank" rel="noopener">Book A Free Consultation <svg viewBox="304 163 96 122" aria-hidden="true"><use href="#mep-star"/></svg></a></div>
+<div style="height:80px"></div>
